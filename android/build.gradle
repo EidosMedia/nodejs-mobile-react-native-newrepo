@@ -14,7 +14,7 @@ apply plugin: 'com.android.library'
 def _nodeTargetSdkVersion = ((rootProject?.ext?.properties?.targetSdkVersion) ?: 30)
 def _nodeMinSdkVersion = ((rootProject?.ext?.properties?.minSdkVersion) ?: 24)
 def _compileNativeModulesSdkVersion = _nodeMinSdkVersion;
-def _nodeVersionRequired = 18
+def _nodeVersionRequired = 20
 if (_compileNativeModulesSdkVersion<24) {
     // 24 is the minimum sdk version Node is built with.
     _compileNativeModulesSdkVersion=24;
@@ -52,7 +52,7 @@ android {
     compileSdkVersion ((rootProject?.ext?.properties?.compileSdkVersion) ?: 24)
     buildToolsVersion ((rootProject?.ext?.properties?.buildToolsVersion) ?: "30.0.2")
 
-    ndkVersion ((rootProject?.ext?.ndkVersion) ?: "24.0.8215888")
+    ndkVersion ((rootProject?.ext?.ndkVersion) ?: "27.1.12297006")
 
     defaultConfig {
         minSdkVersion _nodeMinSdkVersion
@@ -63,7 +63,10 @@ android {
             cmake {
                 cppFlags ""
                 if(!_isCorrectSTLDefinedByApp) {
-                    arguments "-DANDROID_STL=c++_shared"
+                    arguments "-DANDROID_STL=c++_shared",
+                            "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON"
+                } else {
+                    arguments "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON"
                 }
             }
         }
