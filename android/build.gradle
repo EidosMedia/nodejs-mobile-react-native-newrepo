@@ -14,7 +14,7 @@ apply plugin: 'com.android.library'
 def _nodeTargetSdkVersion = ((rootProject?.ext?.properties?.targetSdkVersion) ?: 30)
 def _nodeMinSdkVersion = ((rootProject?.ext?.properties?.minSdkVersion) ?: 24)
 def _compileNativeModulesSdkVersion = _nodeMinSdkVersion;
-def _nodeVersionRequired = 18
+def _nodeVersionRequired = 20;
 if (_compileNativeModulesSdkVersion<24) {
     // 24 is the minimum sdk version Node is built with.
     _compileNativeModulesSdkVersion=24;
